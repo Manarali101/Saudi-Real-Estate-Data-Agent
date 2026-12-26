@@ -11,16 +11,18 @@ LOG = {}
 
 # ---------- names ----------
 def key(s):
-    """Spelling-insensitive key: أ/إ/آ=ا, ة=ه, ى=ي, no diacritics or extra spaces."""
+    """Spelling-insensitive key: أ/إ/آ=ا, ة=ه, ى=ي, final hamza and the space after عبد ignored."""
     s = re.sub(r"[\u064b-\u0652\u0640]", "", str(s))
-    s = s.translate(str.maketrans("أإآٱةى", "ااااهي"))
-    return re.sub(r"\s+", " ", s).strip()
+    s = s.translate(str.maketrans("أإآٱةىئؤ", "ااااهييو"))
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\bعبد (?=ال)", "عبد", s)
+    return re.sub(r"ء(?= |$)", "", s)
 
 def spelling(values):
     """One written form per key. Forms with hamza or taa marbuta are the more careful spelling."""
     seen = {}
     for v, n in Counter(values).items():
-        seen.setdefault(key(v), []).append((sum(c in "أإآة" for c in v), n, v))
+        seen.setdefault(key(v), []).append((sum(c in "أإآةئؤ" for c in v), n, v))
     return {k: max(v)[2] for k, v in seen.items()}
 
 REGIONS = {key(k): v for k, v in {
@@ -34,7 +36,8 @@ def region(s):
     return REGIONS.get(k) or REGIONS[key(re.sub(r"^منطقه ", "", k))]
 
 def clean(s):
-    return re.sub(r"\s+", " ", str(s).replace("\xa0", " ")).strip()
+    s = re.sub(r"\s+", " ", str(s).replace("\xa0", " ").replace("\u0640", "")).strip()
+    return re.sub(r"^أل(?=..)", "ال", s)
 
 def num(s):
     return pd.to_numeric(s.str.replace(",", "", regex=False).str.strip(), errors="coerce")
@@ -73,7 +76,7 @@ def load_sales():
         s[c] = num(s[c])
     s["region"] = s.region.map({v: region(v) for v in s.region.unique()})
     s["city"] = s.city.map(clean).str.replace(r"^مدينة (?=المدينة)", "", regex=True)
-    s["district"] = s.district.map(clean).str.replace(r"^[^/]*/\s*", "", regex=True).str.replace(r"^حي ", "", regex=True).str.strip()
+    s["district"] = s.district.map(clean).str.replace(r"^[^/]*/\s*", "", regex=True).str.replace(r"^ح[يى] ", "", regex=True).map(clean)
     s["usage"] = s.usage.map(clean)
     bad = ~(s.area_sqm > 0)
     LOG["sales_without_area"] = int(bad.sum())
@@ -154,10 +157,14 @@ def main():
     con.execute("""create table rents_district as select year::int "year", quarter::int "quarter", region, city, district, unit, usage,
         contracts::int contracts, avg_rent::double avg_rent, avg_rent_per_sqm::double avg_rent_per_sqm from n order by all""")
     con.execute("""create table rents_city as
-        select year::int "year", quarter::int "quarter", region, city, unit, usage, contracts::int contracts, avg_rent::double avg_rent from o
+        select year::int "year", quarter::int "quarter", region, city, unit, usage, contracts::int contracts,
+               case when usage='سكني' then avg_rent end::double avg_rent,          -- homes: SAR per year
+               case when usage='تجاري' then avg_rent end::double avg_rent_per_sqm  -- shops and offices: the source gives SAR per sqm
+        from o
         union all
         select year, quarter, region, city, unit, usage, sum(contracts)::int,
-               round(sum(contracts*avg_rent) filter (avg_rent is not null)/nullif(sum(contracts) filter (avg_rent is not null),0),2)
+               round(sum(contracts*avg_rent) filter (avg_rent is not null)/nullif(sum(contracts) filter (avg_rent is not null),0),2),
+               round(sum(contracts*avg_rent_per_sqm) filter (avg_rent_per_sqm is not null)/nullif(sum(contracts) filter (avg_rent_per_sqm is not null),0),2)
         from rents_district group by all order by all""")
     LOG["tables"] = {t: con.execute(f"select count(*) from {t}").fetchone()[0] for t in ("sales", "rents_city", "rents_district")}
     LOG["sales_dates"] = [str(x) for x in con.execute("select min(deal_date),max(deal_date) from sales").fetchone()]

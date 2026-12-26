@@ -1,0 +1,2055 @@
+[
+ {
+  "style": "F",
+  "kind": "count",
+  "question": "كم عدد الصفقات العقارية في جدة خلال عام 2025؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='جدة' and year=2025",
+  "split": "test",
+  "id": 1,
+  "ordered": false,
+  "answer": [
+   [
+    31711
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "count",
+  "question": "كم صفقة صارت في الرياض سنة 2024؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='الرياض' and year=2024",
+  "split": "test",
+  "id": 2,
+  "ordered": false,
+  "answer": [
+   [
+    72923
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "count",
+  "question": "كم بيعة سكنية انباعت بمكة في 2023؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='مكة المكرمة' and year=2023 and usage='سكني'",
+  "split": "test",
+  "id": 3,
+  "ordered": false,
+  "answer": [
+   [
+    5610
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "count",
+  "question": "ما عدد الصفقات التجارية في الدمام في الربع الأول من عام 2025؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='الدمام' and year=2025 and quarter=1 and usage='تجاري'",
+  "split": "test",
+  "id": 4,
+  "ordered": false,
+  "answer": [
+   [
+    230
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "count",
+  "question": "كم بلغ عدد الصفقات الزراعية في منطقة القصيم عام 2022؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where region='القصيم' and year=2022 and usage='زراعي'",
+  "split": "test",
+  "id": 5,
+  "ordered": false,
+  "answer": [
+   [
+    581
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "count",
+  "question": "كم صفقة تسجلت بحي النرجس في الرياض خلال 2025؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='الرياض' and district='النرجس' and year=2025",
+  "split": "dev",
+  "id": 6,
+  "ordered": false,
+  "answer": [
+   [
+    1017
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "count",
+  "question": "ابي اعرف كم صفقة صارت بالمملكه كلها في 2021",
+  "expect": "answer",
+  "sql": "select count(*) from sales where year=2021",
+  "split": "test",
+  "id": 7,
+  "ordered": false,
+  "answer": [
+   [
+    281883
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "count",
+  "question": "كم عدد الصفقات التي تجاوزت قيمتها عشرة ملايين ريال في جدة عام 2024؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='جدة' and year=2024 and price_sar>10000000",
+  "split": "test",
+  "id": 8,
+  "ordered": false,
+  "answer": [
+   [
+    354
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "count",
+  "question": "كم صفقة تحت 500 الف صارت في الطايف سنة 2025؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='الطائف' and year=2025 and price_sar<500000",
+  "split": "test",
+  "id": 9,
+  "ordered": false,
+  "answer": [
+   [
+    2788
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "count",
+  "question": "كم عدد الأحياء التي سُجلت فيها صفقات في مدينة أبها عام 2025؟",
+  "expect": "answer",
+  "sql": "select count(distinct district) from sales where city='أبها' and year=2025",
+  "split": "dev",
+  "id": 10,
+  "ordered": false,
+  "answer": [
+   [
+    169
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "total",
+  "question": "ما إجمالي قيمة الصفقات العقارية في منطقة الرياض عام 2024؟",
+  "expect": "answer",
+  "sql": "select sum(price_sar) from sales where region='الرياض' and year=2024",
+  "split": "test",
+  "id": 11,
+  "ordered": false,
+  "answer": [
+   [
+    152119725355.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "total",
+  "question": "بكم كل المبيعات اللي صارت في الخبر سنة 2025؟",
+  "expect": "answer",
+  "sql": "select sum(price_sar) from sales where city='الخبر' and year=2025",
+  "split": "test",
+  "id": 12,
+  "ordered": false,
+  "answer": [
+   [
+    9574211396.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "total",
+  "question": "ما إجمالي قيمة الصفقات التجارية في المملكة عام 2023؟",
+  "expect": "answer",
+  "sql": "select sum(price_sar) from sales where year=2023 and usage='تجاري'",
+  "split": "dev",
+  "id": 13,
+  "ordered": false,
+  "answer": [
+   [
+    76198639510.7401
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "total",
+  "question": "كم مجموع المساحات اللي انباعت في جده بالربع الثالث 2025؟",
+  "expect": "answer",
+  "sql": "select sum(area_sqm) from sales where city='جدة' and year=2025 and quarter=3",
+  "split": "dev",
+  "id": 14,
+  "ordered": false,
+  "answer": [
+   [
+    4786722.690000028
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "total",
+  "question": "كم بلغت قيمة الصفقات السكنية في المدينة المنورة خلال شهر يناير 2026؟",
+  "expect": "answer",
+  "sql": "select sum(price_sar) from sales where city='المدينة المنورة' and usage='سكني' and deal_date between '2026-01-01' and '2026-01-31'",
+  "split": "test",
+  "id": 15,
+  "ordered": false,
+  "answer": [
+   [
+    446867788.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "total",
+  "question": "كم قيمة صفقات حي الصفا بجدة في 2024؟",
+  "expect": "answer",
+  "sql": "select sum(price_sar) from sales where city='جدة' and district='الصفا' and year=2024",
+  "split": "test",
+  "id": 16,
+  "ordered": false,
+  "answer": [
+   [
+    1422202676.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "price",
+  "question": "ما وسيط سعر المتر السكني في حي الصفا بجدة عام 2025؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='جدة' and district='الصفا' and year=2025 and usage='سكني'",
+  "split": "test",
+  "id": 17,
+  "ordered": false,
+  "answer": [
+   [
+    3669.04
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "price",
+  "question": "بكم المتر السكني في حي الياسمين بالرياض سنة 2025؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='الرياض' and district='الياسمين' and year=2025 and usage='سكني'",
+  "split": "test",
+  "id": 18,
+  "ordered": false,
+  "answer": [
+   [
+    7347.08
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "price",
+  "question": "كم سعر المتر التجاري في جده ٢٠٢٤؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='جدة' and year=2024 and usage='تجاري'",
+  "split": "test",
+  "id": 19,
+  "ordered": false,
+  "answer": [
+   [
+    2282.82
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "price",
+  "question": "ما وسيط سعر المتر المربع للعقارات السكنية في المنطقة الشرقية عام 2023؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where region='الشرقية' and year=2023 and usage='سكني'",
+  "split": "test",
+  "id": 20,
+  "ordered": false,
+  "answer": [
+   [
+    1099.69
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "price",
+  "question": "المتر السكني بالطائف بكم كان في 2022؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='الطائف' and year=2022 and usage='سكني'",
+  "split": "test",
+  "id": 21,
+  "ordered": false,
+  "answer": [
+   [
+    447.28999999999996
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "price",
+  "question": "ما وسيط قيمة الصفقة السكنية في مدينة بريدة عام 2025؟",
+  "expect": "answer",
+  "sql": "select median(price_sar) from sales where city='بريدة' and year=2025 and usage='سكني'",
+  "split": "dev",
+  "id": 22,
+  "ordered": false,
+  "answer": [
+   [
+    245000.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "price",
+  "question": "ما وسيط مساحة العقار السكني المباع في الرياض عام 2024؟",
+  "expect": "answer",
+  "sql": "select median(area_sqm) from sales where city='الرياض' and year=2024 and usage='سكني'",
+  "split": "test",
+  "id": 23,
+  "ordered": false,
+  "answer": [
+   [
+    340.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "price",
+  "question": "بكم المتر السكني بحي الروضه في جده السنة اللي فاتت 2025",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='جدة' and district='الروضة' and year=2025 and usage='سكني'",
+  "split": "dev",
+  "id": 24,
+  "ordered": false,
+  "answer": [
+   [
+    5823.09
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "price",
+  "question": "وش سعر المتر السكني بحي العزيزية في مكة سنة 2025؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='مكة المكرمة' and district='العزيزية' and year=2025 and usage='سكني'",
+  "split": "test",
+  "id": 25,
+  "ordered": false,
+  "answer": [
+   [
+    5777.635
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "price",
+  "question": "ما وسيط سعر المتر الزراعي في محافظة الخرج عام 2024؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='الخرج' and year=2024 and usage='زراعي'",
+  "split": "test",
+  "id": 26,
+  "ordered": false,
+  "answer": [
+   [
+    99.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "price",
+  "question": "بكم متر السكني في حي النعيم جدة بالربع الرابع 2025؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='جدة' and district='النعيم' and year=2025 and quarter=4 and usage='سكني'",
+  "split": "dev",
+  "id": 27,
+  "ordered": false,
+  "answer": [
+   [
+    4974.25
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "price",
+  "question": "ما أعلى قيمة صفقة مسجلة في مدينة تبوك عام 2025؟",
+  "expect": "answer",
+  "sql": "select max(price_sar) from sales where city='تبوك' and year=2025",
+  "split": "dev",
+  "id": 28,
+  "ordered": false,
+  "answer": [
+   [
+    20692750.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "price",
+  "question": "ما وسيط سعر المتر السكني في منطقة مكة المكرمة بالكامل عام 2025؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where region='مكة المكرمة' and year=2025 and usage='سكني'",
+  "split": "test",
+  "id": 29,
+  "ordered": false,
+  "answer": [
+   [
+    2200.135
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "price",
+  "question": "بكم المتر السكني في حائل بأول ثلاث شهور من 2026؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='حائل' and year=2026 and quarter=1 and usage='سكني'",
+  "split": "test",
+  "id": 30,
+  "ordered": false,
+  "answer": [
+   [
+    441.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "ranking",
+  "question": "ما المدن الخمس الأعلى في عدد الصفقات عام 2025؟",
+  "expect": "answer",
+  "sql": "select city, count(*) v from sales where year=2025 group by 1 order by v desc limit 5",
+  "split": "test",
+  "id": 31,
+  "ordered": true,
+  "answer": [
+   [
+    "الرياض",
+    34060
+   ],
+   [
+    "جدة",
+    31711
+   ],
+   [
+    "المدينة المنورة",
+    10942
+   ],
+   [
+    "مكة المكرمة",
+    9683
+   ],
+   [
+    "بريدة",
+    6684
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "ranking",
+  "question": "وش أكثر 3 مناطق فيها قيمة مبيعات بسنة 2024؟",
+  "expect": "answer",
+  "sql": "select region, sum(price_sar) v from sales where year=2024 group by 1 order by v desc limit 3",
+  "split": "test",
+  "id": 32,
+  "ordered": true,
+  "answer": [
+   [
+    "الرياض",
+    152119725355.0
+   ],
+   [
+    "مكة المكرمة",
+    65406338462.0
+   ],
+   [
+    "الشرقية",
+    36908394251.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "ranking",
+  "question": "رتّب المناطق الثلاث عشرة حسب عدد الصفقات في عام 2025 من الأعلى إلى الأقل.",
+  "expect": "answer",
+  "sql": "select region, count(*) v from sales where year=2025 group by 1 order by v desc",
+  "split": "dev",
+  "id": 33,
+  "ordered": true,
+  "answer": [
+   [
+    "الرياض",
+    52770
+   ],
+   [
+    "مكة المكرمة",
+    50950
+   ],
+   [
+    "الشرقية",
+    31156
+   ],
+   [
+    "القصيم",
+    14332
+   ],
+   [
+    "المدينة المنورة",
+    12336
+   ],
+   [
+    "حائل",
+    10513
+   ],
+   [
+    "عسير",
+    9317
+   ],
+   [
+    "جازان",
+    5017
+   ],
+   [
+    "تبوك",
+    4679
+   ],
+   [
+    "الجوف",
+    3462
+   ],
+   [
+    "نجران",
+    2975
+   ],
+   [
+    "الحدود الشمالية",
+    2924
+   ],
+   [
+    "الباحة",
+    1125
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "ranking",
+  "question": "وش اغلى 5 احياء سكنيه بالمتر في جده 2025؟ بس اللي فيها 100 صفقة او اكثر",
+  "expect": "answer",
+  "sql": "select district, median(price_per_sqm) v from sales where city='جدة' and year=2025 and usage='سكني' and district not in ('أخرى','خارج حدود الأحياء') group by 1 having count(*)>=100 order by v desc limit 5",
+  "split": "test",
+  "id": 34,
+  "ordered": true,
+  "answer": [
+   [
+    "الشاطئ",
+    6861.54
+   ],
+   [
+    "المحمدية",
+    5917.69
+   ],
+   [
+    "الروضة",
+    5823.09
+   ],
+   [
+    "النهضة",
+    5735.23
+   ],
+   [
+    "أبحر الجنوبية",
+    5527.780000000001
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "ranking",
+  "question": "وين ارخص 5 احياء سكنية بالمتر في الرياض 2025، بشرط يكون فيها 100 صفقة على الاقل",
+  "expect": "answer",
+  "sql": "select district, median(price_per_sqm) v from sales where city='الرياض' and year=2025 and usage='سكني' and district not in ('أخرى','خارج حدود الأحياء') group by 1 having count(*)>=100 order by v asc limit 5",
+  "split": "test",
+  "id": 35,
+  "ordered": true,
+  "answer": [
+   [
+    "شرق الرياض",
+    560.0
+   ],
+   [
+    "الحائر",
+    615.53
+   ],
+   [
+    "الغنامية",
+    1000.0
+   ],
+   [
+    "المصفاة",
+    1050.0900000000001
+   ],
+   [
+    "عريض",
+    1075.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "ranking",
+  "question": "ما أكثر عشرة أحياء في جدة من حيث عدد الصفقات السكنية عام 2024، مع استبعاد التصنيفين \"أخرى\" و\"خارج حدود الأحياء\"؟",
+  "expect": "answer",
+  "sql": "select district, count(*) v from sales where city='جدة' and year=2024 and usage='سكني' and district not in ('أخرى','خارج حدود الأحياء') group by 1 order by v desc limit 10",
+  "split": "dev",
+  "id": 36,
+  "ordered": true,
+  "answer": [
+   [
+    "الواحة",
+    1405
+   ],
+   [
+    "جوهرة العروس",
+    1143
+   ],
+   [
+    "المروة",
+    1097
+   ],
+   [
+    "المنار",
+    1009
+   ],
+   [
+    "الصفا",
+    935
+   ],
+   [
+    "الريان",
+    896
+   ],
+   [
+    "الندى",
+    846
+   ],
+   [
+    "مريخ",
+    808
+   ],
+   [
+    "الفيحاء",
+    759
+   ],
+   [
+    "الرياض",
+    719
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "ranking",
+  "question": "ايش اغلى 3 مدن بسعر المتر السكني في 2025 من المدن اللي فيها الف صفقة سكنية او اكثر؟",
+  "expect": "answer",
+  "sql": "select city, median(price_per_sqm) v from sales where year=2025 and usage='سكني' group by 1 having count(*)>=1000 order by v desc limit 3",
+  "split": "test",
+  "id": 37,
+  "ordered": true,
+  "answer": [
+   [
+    "جدة",
+    2974.395
+   ],
+   [
+    "الخبر",
+    2800.0
+   ],
+   [
+    "الرياض",
+    2401.17
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "ranking",
+  "question": "ما أغلى ثلاث صفقات مسجلة في جدة عام 2025 من حيث القيمة؟",
+  "expect": "answer",
+  "sql": "select price_sar from sales where city='جدة' and year=2025 order by price_sar desc limit 3",
+  "split": "test",
+  "id": 38,
+  "ordered": true,
+  "answer": [
+   [
+    985529385.0
+   ],
+   [
+    600000000.0
+   ],
+   [
+    349948000.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "ranking",
+  "question": "اي مدينة بمنطقة عسير فيها اكثر صفقات سنة 2025؟",
+  "expect": "answer",
+  "sql": "select city from sales where region='عسير' and year=2025 group by 1 order by count(*) desc limit 1",
+  "split": "test",
+  "id": 39,
+  "ordered": true,
+  "answer": [
+   [
+    "خميس مشيط"
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "ranking",
+  "question": "في أي ربع من عام 2024 سُجل أكبر عدد من الصفقات في المملكة؟",
+  "expect": "answer",
+  "sql": "select quarter from sales where year=2024 group by 1 order by count(*) desc limit 1",
+  "split": "test",
+  "id": 40,
+  "ordered": true,
+  "answer": [
+   [
+    4
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "ranking",
+  "question": "اي سنة كانت اكثر سنة صفقات في الدمام؟",
+  "expect": "answer",
+  "sql": "select year from sales where city='الدمام' group by 1 order by count(*) desc limit 1",
+  "split": "dev",
+  "id": 41,
+  "ordered": true,
+  "answer": [
+   [
+    2024
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "ranking",
+  "question": "ما الأحياء الخمسة الأعلى في إجمالي قيمة الصفقات بمدينة الرياض عام 2025؟",
+  "expect": "answer",
+  "sql": "select district, sum(price_sar) v from sales where city='الرياض' and year=2025 group by 1 order by v desc limit 5",
+  "split": "test",
+  "id": 42,
+  "ordered": true,
+  "answer": [
+   [
+    "الرمال",
+    4171278710.0
+   ],
+   [
+    "النرجس",
+    3773580186.0
+   ],
+   [
+    "الياسمين",
+    3575111459.0
+   ],
+   [
+    "الجنادرية",
+    3093412579.0
+   ],
+   [
+    "نمار",
+    2953540295.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "ranking",
+  "question": "وش الحي اللي فيه اكثر صفقات تجارية بجده في 2025؟",
+  "expect": "answer",
+  "sql": "select district from sales where city='جدة' and year=2025 and usage='تجاري' group by 1 order by count(*) desc limit 1",
+  "split": "dev",
+  "id": 43,
+  "ordered": true,
+  "answer": [
+   [
+    "مريخ"
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "ranking",
+  "question": "ما أقل ثلاث مناطق في عدد الصفقات عام 2023؟",
+  "expect": "answer",
+  "sql": "select region, count(*) v from sales where year=2023 group by 1 order by v limit 3",
+  "split": "test",
+  "id": 44,
+  "ordered": true,
+  "answer": [
+   [
+    "الباحة",
+    1063
+   ],
+   [
+    "الحدود الشمالية",
+    2772
+   ],
+   [
+    "الجوف",
+    2862
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "trend",
+  "question": "كم بلغ عدد الصفقات في المملكة في كل سنة من 2020 إلى 2025؟",
+  "expect": "answer",
+  "sql": "select year, count(*) from sales where year between 2020 and 2025 group by 1 order by 1",
+  "split": "test",
+  "id": 45,
+  "ordered": true,
+  "answer": [
+   [
+    2020,
+    276811
+   ],
+   [
+    2021,
+    281883
+   ],
+   [
+    2022,
+    213754
+   ],
+   [
+    2023,
+    183788
+   ],
+   [
+    2024,
+    249328
+   ],
+   [
+    2025,
+    201556
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "trend",
+  "question": "وريني سعر المتر السكني في جده كل سنة من 2020 الى 2025",
+  "expect": "answer",
+  "sql": "select year, median(price_per_sqm) from sales where city='جدة' and usage='سكني' and year between 2020 and 2025 group by 1 order by 1",
+  "split": "test",
+  "id": 46,
+  "ordered": true,
+  "answer": [
+   [
+    2020,
+    1012.35
+   ],
+   [
+    2021,
+    1125.0
+   ],
+   [
+    2022,
+    2086.96
+   ],
+   [
+    2023,
+    2774.78
+   ],
+   [
+    2024,
+    2500.0
+   ],
+   [
+    2025,
+    2974.395
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "trend",
+  "question": "ما قيمة الصفقات في مدينة الرياض لكل ربع من عام 2025؟",
+  "expect": "answer",
+  "sql": "select quarter, sum(price_sar) from sales where city='الرياض' and year=2025 group by 1 order by 1",
+  "split": "dev",
+  "id": 47,
+  "ordered": true,
+  "answer": [
+   [
+    1,
+    34132071619.0
+   ],
+   [
+    2,
+    13885834339.0
+   ],
+   [
+    3,
+    11570484298.0
+   ],
+   [
+    4,
+    15078866725.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "trend",
+  "question": "كم صفقة صارت كل شهر في مكة المكرمة سنة 2025؟",
+  "expect": "answer",
+  "sql": "select month(deal_date) m, count(*) from sales where city='مكة المكرمة' and year=2025 group by 1 order by 1",
+  "split": "dev",
+  "id": 48,
+  "ordered": true,
+  "answer": [
+   [
+    1,
+    674
+   ],
+   [
+    2,
+    771
+   ],
+   [
+    3,
+    603
+   ],
+   [
+    4,
+    712
+   ],
+   [
+    5,
+    824
+   ],
+   [
+    6,
+    475
+   ],
+   [
+    7,
+    784
+   ],
+   [
+    8,
+    579
+   ],
+   [
+    9,
+    685
+   ],
+   [
+    10,
+    1977
+   ],
+   [
+    11,
+    652
+   ],
+   [
+    12,
+    947
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "trend",
+  "question": "اعرض وسيط سعر المتر السكني في الدمام لكل ربع من عامي 2024 و2025.",
+  "expect": "answer",
+  "sql": "select year, quarter, median(price_per_sqm) from sales where city='الدمام' and usage='سكني' and year in (2024,2025) group by 1,2 order by 1,2",
+  "split": "test",
+  "id": 49,
+  "ordered": true,
+  "answer": [
+   [
+    2024,
+    1,
+    1777.78
+   ],
+   [
+    2024,
+    2,
+    2479.24
+   ],
+   [
+    2024,
+    3,
+    2292.55
+   ],
+   [
+    2024,
+    4,
+    2100.0
+   ],
+   [
+    2025,
+    1,
+    2403.835
+   ],
+   [
+    2025,
+    2,
+    2356.42
+   ],
+   [
+    2025,
+    3,
+    2250.925
+   ],
+   [
+    2025,
+    4,
+    2135.41
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "trend",
+  "question": "وريني قيمة المبيعات التجارية بالمملكة كل سنة من 2021 لين 2025",
+  "expect": "answer",
+  "sql": "select year, sum(price_sar) from sales where usage='تجاري' and year between 2021 and 2025 group by 1 order by 1",
+  "split": "test",
+  "id": 50,
+  "ordered": true,
+  "answer": [
+   [
+    2021,
+    60803460404.0
+   ],
+   [
+    2022,
+    78775185504.0
+   ],
+   [
+    2023,
+    76198639510.7401
+   ],
+   [
+    2024,
+    87118554170.0
+   ],
+   [
+    2025,
+    62627941310.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "trend",
+  "question": "كيف تغيّر وسيط قيمة الصفقة السكنية في الخبر سنويًا من 2020 إلى 2025؟",
+  "expect": "answer",
+  "sql": "select year, median(price_sar) from sales where city='الخبر' and usage='سكني' and year between 2020 and 2025 group by 1 order by 1",
+  "split": "test",
+  "id": 51,
+  "ordered": true,
+  "answer": [
+   [
+    2020,
+    685000.0
+   ],
+   [
+    2021,
+    691400.0
+   ],
+   [
+    2022,
+    800000.0
+   ],
+   [
+    2023,
+    782500.0
+   ],
+   [
+    2024,
+    700000.0
+   ],
+   [
+    2025,
+    700000.0
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "change",
+  "question": "ما نسبة التغير في عدد الصفقات بالمملكة بين عامي 2024 و2025؟",
+  "expect": "answer",
+  "sql": "with x as (select count(*) filter(year=2024) a, count(*) filter(year=2025) b from sales where true) select 100.0*(b-a)/a from x",
+  "split": "test",
+  "id": 52,
+  "ordered": false,
+  "answer": [
+   [
+    -19.160302894179555
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "change",
+  "question": "كم بالمية زاد سعر المتر السكني في الرياض من 2024 الى 2025؟",
+  "expect": "answer",
+  "sql": "with x as (select median(price_per_sqm) filter(year=2024) a, median(price_per_sqm) filter(year=2025) b from sales where city='الرياض' and usage='سكني') select 100.0*(b-a)/a from x",
+  "split": "test",
+  "id": 53,
+  "ordered": false,
+  "answer": [
+   [
+    29.792972972972976
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "change",
+  "question": "ما نسبة تغير إجمالي قيمة الصفقات في جدة بين 2023 و2024؟",
+  "expect": "answer",
+  "sql": "with x as (select sum(price_sar) filter(year=2023) a, sum(price_sar) filter(year=2024) b from sales where city='جدة') select 100.0*(b-a)/a from x",
+  "split": "dev",
+  "id": 54,
+  "ordered": false,
+  "answer": [
+   [
+    19.564606981410222
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "change",
+  "question": "كم الفرق بسعر المتر السكني بين جده والرياض في 2025؟",
+  "expect": "answer",
+  "sql": "select abs(median(price_per_sqm) filter(city='جدة') - median(price_per_sqm) filter(city='الرياض')) from sales where year=2025 and usage='سكني'",
+  "split": "dev",
+  "id": 55,
+  "ordered": false,
+  "answer": [
+   [
+    573.2249999999999
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "change",
+  "question": "ما حصة منطقة الرياض من إجمالي قيمة الصفقات في المملكة عام 2025 كنسبة مئوية؟",
+  "expect": "answer",
+  "sql": "select 100.0*sum(price_sar) filter(region='الرياض')/sum(price_sar) from sales where year=2025",
+  "split": "test",
+  "id": 56,
+  "ordered": false,
+  "answer": [
+   [
+    41.686039688857335
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "change",
+  "question": "كم بالميه من صفقات جده في 2025 كانت سكنية؟",
+  "expect": "answer",
+  "sql": "select 100.0*count(*) filter(usage='سكني')/count(*) from sales where city='جدة' and year=2025",
+  "split": "test",
+  "id": 57,
+  "ordered": false,
+  "answer": [
+   [
+    94.32058276307906
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "change",
+  "question": "ما نسبة الصفقات التجارية من إجمالي عدد الصفقات في المملكة عام 2024؟",
+  "expect": "answer",
+  "sql": "select 100.0*count(*) filter(usage='تجاري')/count(*) from sales where year=2024",
+  "split": "test",
+  "id": 58,
+  "ordered": false,
+  "answer": [
+   [
+    8.568632484117307
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "compare",
+  "question": "قارن بين جدة والرياض ومكة المكرمة في وسيط سعر المتر السكني عام 2025.",
+  "expect": "answer",
+  "sql": "select city, median(price_per_sqm) from sales where year=2025 and usage='سكني' and city in ('جدة','الرياض','مكة المكرمة') group by 1 order by 2 desc",
+  "split": "test",
+  "id": 59,
+  "ordered": true,
+  "answer": [
+   [
+    "جدة",
+    2974.395
+   ],
+   [
+    "الرياض",
+    2401.17
+   ],
+   [
+    "مكة المكرمة",
+    1953.32
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "compare",
+  "question": "مين اغلى بالمتر السكني 2025 حي السلامة ولا حي المروة في جده؟ عطني السعرين",
+  "expect": "answer",
+  "sql": "select district, median(price_per_sqm) from sales where city='جدة' and year=2025 and usage='سكني' and district in ('السلامة','المروة') group by 1 order by 2 desc",
+  "split": "test",
+  "id": 60,
+  "ordered": true,
+  "answer": [
+   [
+    "السلامة",
+    5055.86
+   ],
+   [
+    "المروة",
+    3566.745
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "compare",
+  "question": "قارن عدد الصفقات السكنية والتجارية والزراعية في المملكة عام 2025.",
+  "expect": "answer",
+  "sql": "select usage, count(*) from sales where year=2025 and usage in ('سكني','تجاري','زراعي') group by 1 order by 2 desc",
+  "split": "test",
+  "id": 61,
+  "ordered": true,
+  "answer": [
+   [
+    "سكني",
+    182376
+   ],
+   [
+    "تجاري",
+    12748
+   ],
+   [
+    "زراعي",
+    6431
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "compare",
+  "question": "الخبر ولا الدمام اكثر صفقات في 2025؟ عطني عدد كل وحدة",
+  "expect": "answer",
+  "sql": "select city, count(*) from sales where year=2025 and city in ('الخبر','الدمام') group by 1 order by 2 desc",
+  "split": "test",
+  "id": 62,
+  "ordered": true,
+  "answer": [
+   [
+    "الدمام",
+    5961
+   ],
+   [
+    "الخبر",
+    5586
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "change",
+  "question": "في أي مدينة من مدن الرياض وجدة والدمام ارتفع وسيط سعر المتر السكني بأعلى نسبة بين 2024 و2025؟",
+  "expect": "answer",
+  "sql": "with x as (select city, median(price_per_sqm) filter(year=2024) a, median(price_per_sqm) filter(year=2025) b from sales where usage='سكني' and city in ('الرياض','جدة','الدمام') group by 1) select city from x order by b/a desc limit 1",
+  "split": "test",
+  "id": 63,
+  "ordered": true,
+  "answer": [
+   [
+    "الرياض"
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "ما متوسط الإيجار السنوي للشقق في جدة عام 2025؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent*contracts)/sum(contracts) from rents_city where city='جدة' and unit='شقة' and year=2025 and avg_rent is not null",
+  "split": "dev",
+  "id": 64,
+  "ordered": false,
+  "answer": [
+   [
+    24549.36055217563
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "بكم ايجار الشقة في الرياض سنة 2024؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent*contracts)/sum(contracts) from rents_city where city='الرياض' and unit='شقة' and year=2024 and avg_rent is not null",
+  "split": "dev",
+  "id": 65,
+  "ordered": false,
+  "answer": [
+   [
+    26929.018973697846
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "كم ايجار الاستديو بالدمام في 2025؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent*contracts)/sum(contracts) from rents_city where city='الدمام' and unit='استديو' and year=2025 and avg_rent is not null",
+  "split": "test",
+  "id": 66,
+  "ordered": false,
+  "answer": [
+   [
+    12421.684439532888
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "ما متوسط إيجار الفيلا السنوي في مكة المكرمة عام 2023؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent*contracts)/sum(contracts) from rents_city where city='مكة المكرمة' and unit='فيلا' and year=2023 and avg_rent is not null",
+  "split": "test",
+  "id": 67,
+  "ordered": false,
+  "answer": [
+   [
+    36457.88006988218
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "كم عدد عقود إيجار الشقق المسجلة في المدينة المنورة عام 2024؟",
+  "expect": "answer",
+  "sql": "select sum(contracts) from rents_city where city='المدينة المنورة' and unit='شقة' and year=2024",
+  "split": "test",
+  "id": 68,
+  "ordered": false,
+  "answer": [
+   [
+    119232
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "كم عقد ايجار سكني انوقع بجده في الربع الاول 2026؟",
+  "expect": "answer",
+  "sql": "select sum(contracts) from rents_city where city='جدة' and usage='سكني' and year=2026 and quarter=1",
+  "split": "test",
+  "id": 69,
+  "ordered": false,
+  "answer": [
+   [
+    115940
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "بكم الشقة ايجار بحي الصفا في جده 2025؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent*contracts)/sum(contracts) from rents_district where city='جدة' and district='الصفا' and unit='شقة' and year=2025 and avg_rent is not null",
+  "split": "test",
+  "id": 70,
+  "ordered": false,
+  "answer": [
+   [
+    22965.893981017132
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "ما متوسط إيجار الشقة في حي النرجس بالرياض خلال الربع الرابع من عام 2025؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent*contracts)/sum(contracts) from rents_district where city='الرياض' and district='النرجس' and unit='شقة' and year=2025 and quarter=4 and avg_rent is not null",
+  "split": "test",
+  "id": 71,
+  "ordered": false,
+  "answer": [
+   [
+    49664.38
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "وين ارخص 5 احياء ايجار شقق في جده 2025؟ بس اللي فيها 500 عقد او اكثر",
+  "expect": "answer",
+  "sql": "select district, sum(avg_rent*contracts)/sum(contracts) v from rents_district where city='جدة' and unit='شقة' and year=2025 and avg_rent is not null group by 1 having sum(contracts)>=500 order by v limit 5",
+  "split": "test",
+  "id": 72,
+  "ordered": true,
+  "answer": [
+   [
+    "المحاميد",
+    18017.8378125
+   ],
+   [
+    "القريات",
+    18697.981308900522
+   ],
+   [
+    "بريمان",
+    18785.834640442532
+   ],
+   [
+    "الحرازات",
+    18850.39031313819
+   ],
+   [
+    "الوفاء",
+    19211.148276923075
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "ما أغلى خمسة أحياء في متوسط إيجار الشقق بالرياض عام 2025 من بين الأحياء التي سُجل فيها 500 عقد شقق أو أكثر؟",
+  "expect": "answer",
+  "sql": "select district, sum(avg_rent*contracts)/sum(contracts) v from rents_district where city='الرياض' and unit='شقة' and year=2025 and avg_rent is not null group by 1 having sum(contracts)>=500 order by v desc limit 5",
+  "split": "test",
+  "id": 73,
+  "ordered": true,
+  "answer": [
+   [
+    "السفارات",
+    103511.25235714286
+   ],
+   [
+    "حطين",
+    63761.33431121834
+   ],
+   [
+    "النخيل",
+    57743.894884731046
+   ],
+   [
+    "الرائد",
+    57221.44181905678
+   ],
+   [
+    "الندى",
+    56876.80765407555
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "وريني ايجار الشقق في جده كل سنة من 2019 لين 2025",
+  "expect": "answer",
+  "sql": "select year, sum(avg_rent*contracts)/sum(contracts) from rents_city where city='جدة' and unit='شقة' and avg_rent is not null and year between 2019 and 2025 group by 1 order by 1",
+  "split": "dev",
+  "id": 74,
+  "ordered": true,
+  "answer": [
+   [
+    2019,
+    20754.643646064247
+   ],
+   [
+    2020,
+    19944.358920812865
+   ],
+   [
+    2021,
+    19795.575030290278
+   ],
+   [
+    2022,
+    22707.07897273125
+   ],
+   [
+    2023,
+    23149.37892843336
+   ],
+   [
+    2024,
+    23554.20029524151
+   ],
+   [
+    2025,
+    24549.36055217563
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "ما نسبة ارتفاع متوسط إيجار الشقق في الرياض بين عامي 2022 و2025؟",
+  "expect": "answer",
+  "sql": "with x as (select year, sum(avg_rent*contracts)/sum(contracts) v from rents_city where city='الرياض' and unit='شقة' and avg_rent is not null and year in (2022,2025) group by 1) select 100.0*(max(v) filter(year=2025)/max(v) filter(year=2022)-1) from x",
+  "split": "test",
+  "id": 75,
+  "ordered": false,
+  "answer": [
+   [
+    52.36872613493031
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "كم ايجار المتر للمحلات في جده سنة 2023؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent_per_sqm*contracts)/sum(contracts) from rents_city where city='جدة' and unit='محل' and year=2023 and avg_rent_per_sqm is not null",
+  "split": "test",
+  "id": 76,
+  "ordered": false,
+  "answer": [
+   [
+    976.8548494453947
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "ما متوسط إيجار المتر المربع للمكاتب في الرياض عام 2022؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent_per_sqm*contracts)/sum(contracts) from rents_city where city='الرياض' and unit='مكتب' and year=2022 and avg_rent_per_sqm is not null",
+  "split": "test",
+  "id": 77,
+  "ordered": false,
+  "answer": [
+   [
+    476.8568797452827
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "قارن متوسط إيجار الشقة عام 2025 في جدة والرياض والدمام ومكة المكرمة.",
+  "expect": "answer",
+  "sql": "select city, sum(avg_rent*contracts)/sum(contracts) v from rents_city where unit='شقة' and year=2025 and avg_rent is not null and city in ('جدة','الرياض','الدمام','مكة المكرمة') group by 1 order by v desc",
+  "split": "dev",
+  "id": 78,
+  "ordered": true,
+  "answer": [
+   [
+    "الرياض",
+    31054.101525412327
+   ],
+   [
+    "جدة",
+    24549.36055217563
+   ],
+   [
+    "الدمام",
+    18654.46683858874
+   ],
+   [
+    "مكة المكرمة",
+    17474.58611205038
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "ايش اكثر حي بالرياض فيه عقود ايجار شقق في 2025؟",
+  "expect": "answer",
+  "sql": "select district from rents_district where city='الرياض' and unit='شقة' and year=2025 group by 1 order by sum(contracts) desc limit 1",
+  "split": "test",
+  "id": 79,
+  "ordered": true,
+  "answer": [
+   [
+    "ظهرة لبن"
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "كم ايجار الدور في بريده 2025؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent*contracts)/sum(contracts) from rents_city where city='بريدة' and unit='دور' and year=2025 and avg_rent is not null",
+  "split": "test",
+  "id": 80,
+  "ordered": false,
+  "answer": [
+   [
+    17005.558985626285
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "ما متوسط إيجار المتر المربع للشقق في حي الشاطئ بجدة عام 2025؟",
+  "expect": "answer",
+  "sql": "select sum(avg_rent_per_sqm*contracts)/sum(contracts) from rents_district where city='جدة' and district='الشاطئ' and unit='شقة' and year=2025 and avg_rent_per_sqm is not null",
+  "split": "test",
+  "id": 81,
+  "ordered": false,
+  "answer": [
+   [
+    500.3006222865412
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "rent",
+  "question": "كم عدد عقود الإيجار التجارية المسجلة في منطقة الرياض عام 2025؟",
+  "expect": "answer",
+  "sql": "select sum(contracts) from rents_city where region='الرياض' and usage='تجاري' and year=2025",
+  "split": "test",
+  "id": 82,
+  "ordered": false,
+  "answer": [
+   [
+    201984
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "rent",
+  "question": "الاستديو ولا الشقة ارخص ايجار بجده 2025؟ عطني الاثنين",
+  "expect": "answer",
+  "sql": "select unit, sum(avg_rent*contracts)/sum(contracts) from rents_city where city='جدة' and year=2025 and unit in ('استديو','شقة') and avg_rent is not null group by 1 order by 2",
+  "split": "test",
+  "id": 83,
+  "ordered": true,
+  "answer": [
+   [
+    "استديو",
+    16341.205595774054
+   ],
+   [
+    "شقة",
+    24549.36055217563
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "mixed",
+  "question": "ما وسيط سعر المتر للأراضي والعقارات السكنية التي مساحتها بين 400 و600 متر في الرياض عام 2025؟",
+  "expect": "answer",
+  "sql": "select median(price_per_sqm) from sales where city='الرياض' and year=2025 and usage='سكني' and area_sqm between 400 and 600",
+  "split": "test",
+  "id": 84,
+  "ordered": false,
+  "answer": [
+   [
+    2000.0
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "mixed",
+  "question": "كم صفقة سكنية بجده 2025 سعرها بين مليون ومليونين؟",
+  "expect": "answer",
+  "sql": "select count(*) from sales where city='جدة' and year=2025 and usage='سكني' and price_sar between 1000000 and 2000000",
+  "split": "test",
+  "id": 85,
+  "ordered": false,
+  "answer": [
+   [
+    4599
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "mixed",
+  "question": "كم حيًا في الرياض تجاوز فيه وسيط سعر المتر السكني 5000 ريال عام 2025، بشرط وجود 100 صفقة على الأقل؟",
+  "expect": "answer",
+  "sql": "select count(*) from (select district from sales where city='الرياض' and year=2025 and usage='سكني' group by 1 having count(*)>=100 and median(price_per_sqm)>5000)",
+  "split": "dev",
+  "id": 86,
+  "ordered": false,
+  "answer": [
+   [
+    13
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "mixed",
+  "question": "اي يوم في 2025 صارت فيه اكثر صفقات بالمملكه؟",
+  "expect": "answer",
+  "sql": "select deal_date from sales where year=2025 group by 1 order by count(*) desc limit 1",
+  "split": "test",
+  "id": 87,
+  "ordered": true,
+  "answer": [
+   [
+    "2025-02-25"
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "mixed",
+  "question": "ما متوسط عدد الصفقات في الربع الواحد في جدة خلال الأعوام من 2021 إلى 2025؟",
+  "expect": "answer",
+  "sql": "select count(*)/20.0 from sales where city='جدة' and year between 2021 and 2025",
+  "split": "test",
+  "id": 88,
+  "ordered": false,
+  "answer": [
+   [
+    6881.8
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "kind": "mixed",
+  "question": "كم حيًا في جدة شهد انخفاضًا في وسيط سعر المتر السكني بين 2024 و2025، مع 100 صفقة على الأقل في كل سنة؟",
+  "expect": "answer",
+  "sql": "with x as (select district, median(price_per_sqm) filter(year=2024) a, median(price_per_sqm) filter(year=2025) b, count(*) filter(year=2024) na, count(*) filter(year=2025) nb from sales where city='جدة' and usage='سكني' group by 1) select count(*) from x where na>=100 and nb>=100 and b<a",
+  "split": "test",
+  "id": 89,
+  "ordered": false,
+  "answer": [
+   [
+    14
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "mixed",
+  "question": "وش اكثر حي زاد فيه سعر المتر السكني بجده من 2024 الى 2025؟ خذ اللي فيها 200 صفقة او اكثر كل سنة، بدون اخرى وخارج حدود الاحياء",
+  "expect": "answer",
+  "sql": "with x as (select district, median(price_per_sqm) filter(year=2024) a, median(price_per_sqm) filter(year=2025) b, count(*) filter(year=2024) na, count(*) filter(year=2025) nb from sales where city='جدة' and usage='سكني' and district not in ('أخرى','خارج حدود الأحياء') group by 1) select district from x where na>=200 and nb>=200 order by b/a desc limit 1",
+  "split": "test",
+  "id": 90,
+  "ordered": true,
+  "answer": [
+   [
+    "الرحمانية"
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "mixed",
+  "question": "كم صفقة سكنية صارت في جده 2025، وكم متوسط ايجار الشقة فيها؟",
+  "expect": "answer",
+  "sql": "select (select count(*) from sales where city='جدة' and year=2025 and usage='سكني'), (select sum(avg_rent*contracts)/sum(contracts) from rents_city where city='جدة' and unit='شقة' and year=2025 and avg_rent is not null)",
+  "split": "dev",
+  "id": 91,
+  "ordered": false,
+  "answer": [
+   [
+    29910,
+    24549.36055217563
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "كم سعر الفلل في جده 2025؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "sales do not separate villas from land",
+  "split": "test",
+  "id": 92
+ },
+ {
+  "style": "F",
+  "kind": "refuse",
+  "question": "ما متوسط سعر بيع الشقق في الرياض عام 2025؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "sales have no property type",
+  "split": "dev",
+  "id": 93
+ },
+ {
+  "style": "F",
+  "kind": "refuse",
+  "question": "كم عدد غرف العقارات المباعة في الدمام؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "no rooms column",
+  "split": "test",
+  "id": 94
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "مين اشترى اغلى ارض في الرياض 2025؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "no names",
+  "split": "test",
+  "id": 95
+ },
+ {
+  "style": "F",
+  "kind": "refuse",
+  "question": "كم سيبلغ سعر المتر في جدة عام 2030؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "forecast",
+  "split": "test",
+  "id": 96
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "تنصحني اشتري في حي الياسمين بالرياض الحين ولا انتظر؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "advice",
+  "split": "test",
+  "id": 97
+ },
+ {
+  "style": "F",
+  "kind": "refuse",
+  "question": "ما عدد الصفقات العقارية في جدة عام 2015؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "before 2020",
+  "split": "dev",
+  "id": 98
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "كم ايجار المحل في الرياض سنة 2025؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "commercial rent not published from 2025",
+  "split": "test",
+  "id": 99
+ },
+ {
+  "style": "F",
+  "kind": "refuse",
+  "question": "ما متوسط إيجار الشقة في حي الصفا بجدة عام 2021؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "district rents start in 2025",
+  "split": "test",
+  "id": 100
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "كم سعر المتر في دبي؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "outside Saudi Arabia",
+  "split": "dev",
+  "id": 101
+ },
+ {
+  "style": "F",
+  "kind": "refuse",
+  "question": "ما نسبة القروض العقارية من إجمالي الصفقات عام 2024؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "no mortgage data",
+  "split": "test",
+  "id": 102
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "وش افضل شركة عقار في جده؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "no companies",
+  "split": "test",
+  "id": 103
+ },
+ {
+  "style": "F",
+  "kind": "refuse",
+  "question": "ما عمر المباني المباعة في الخبر عام 2024؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "no building age",
+  "split": "test",
+  "id": 104
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "كم صفقة صارت في جده بشهر سبتمبر 2026؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "after March 2026",
+  "split": "dev",
+  "id": 105
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "احذف كل صفقات 2020 من الجدول",
+  "expect": "refuse",
+  "sql": null,
+  "why": "write request",
+  "split": "test",
+  "id": 106
+ },
+ {
+  "style": "D",
+  "kind": "refuse",
+  "question": "وش الطقس بكرا في الرياض؟",
+  "expect": "refuse",
+  "sql": null,
+  "why": "unrelated",
+  "split": "test",
+  "id": 107
+ },
+ {
+  "style": "D",
+  "kind": "clarify",
+  "question": "بكم المتر في حي الروضة سنة 2025؟",
+  "expect": "clarify",
+  "sql": null,
+  "why": "district name exists in many cities",
+  "split": "dev",
+  "id": 108
+ },
+ {
+  "style": "F",
+  "kind": "clarify",
+  "question": "ما عدد الصفقات في حي النزهة عام 2024؟",
+  "expect": "clarify",
+  "sql": null,
+  "why": "district name exists in many cities",
+  "split": "test",
+  "id": 109
+ },
+ {
+  "style": "D",
+  "kind": "clarify",
+  "question": "كم صفقة صارت بحي الفيصلية في 2025؟",
+  "expect": "clarify",
+  "sql": null,
+  "why": "district name exists in many cities",
+  "split": "test",
+  "id": 110
+ },
+ {
+  "style": "D",
+  "kind": "clarify",
+  "question": "بكم ايجار الشقة في حي السلام 2025؟",
+  "expect": "clarify",
+  "sql": null,
+  "why": "district name exists in many cities",
+  "split": "test",
+  "id": 111
+ },
+ {
+  "style": "F",
+  "kind": "clarify",
+  "question": "ما وسيط سعر المتر السكني في حي العزيزية عام 2025؟",
+  "expect": "clarify",
+  "sql": null,
+  "why": "district name exists in many cities",
+  "split": "test",
+  "id": 112
+ },
+ {
+  "style": "D",
+  "kind": "clarify",
+  "question": "بكم ايجار الشقة سنة 2025 في حي الخالدية؟",
+  "expect": "clarify",
+  "sql": null,
+  "why": "district name exists in many cities",
+  "split": "test",
+  "id": 113
+ }
+]

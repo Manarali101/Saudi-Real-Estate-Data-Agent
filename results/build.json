@@ -61,20 +61,20 @@
   "rent_hidden_as_zero": 28229,
   "contracts_in_hidden": 784349,
   "contracts_total": 4147574,
-  "repeated_keys": 131
+  "repeated_keys": 133
  },
  "city_spellings_merged": [
   6116,
-  6020
+  6007
  ],
  "district_spellings_merged": [
-  17952,
-  16937
+  17871,
+  16811
  ],
  "tables": {
   "sales": 1439706,
-  "rents_city": 43895,
-  "rents_district": 90428
+  "rents_city": 43890,
+  "rents_district": 90427
  },
  "sales_dates": [
   "2020-01-01",
