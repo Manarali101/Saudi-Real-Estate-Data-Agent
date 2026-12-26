@@ -41,6 +41,7 @@ class Places:
             self.region[norm(r)] = r
         for c, d in con.execute("select distinct city,district from sales union select distinct city,district from rents_district").fetchall():
             self.district.setdefault(norm(d), {}).setdefault(d, set()).add(c)
+        self.known = {norm(d) for (d,) in con.execute("select district from sales group by 1 having count(*)>=3000").fetchall()}
         big = con.execute("select city from sales group by 1 order by count(*) desc limit 60").fetchall()
         self.big = [c for (c,) in big]
         self.city.update({k: v for k, v in ALIAS_CITY.items() if v in self.city.values()})
@@ -81,11 +82,17 @@ class Places:
             i += 1
         i = 0
         while cities and i < len(toks):                       # a district without حي, only inside a named city
+            bare = next((t for t in strip_prefix(toks[i]) if t.startswith("ال")), toks[i])
             if i not in used and len(toks[i]) > 3:
                 d, n = self._match(toks, i, self.district)
                 d = d and {k: v & set(cities) for k, v in d.items() if v & set(cities)}
-                if d and (n > 1 or toks[i].startswith("ال")) and toks[i] not in COMMON: dist.append(d); used |= set(range(i, i + n)); i += n; continue
+                if d and (n > 1 or bare.startswith("ال")) and bare not in COMMON: dist.append(d); used |= set(range(i, i + n)); i += n; continue
             i += 1
+        if not (cities or regions or dist):                   # "كم المتر في النرجس": a well-known district on its own
+            for i, t in enumerate(toks):
+                for b in strip_prefix(t):
+                    if b.startswith("ال") and b not in COMMON and b in self.known and (b != t or toks[i - 1:i] == ["في"]):
+                        dist.append(self.district[b]); break
         u = lambda x: list(dict.fromkeys(x))
         return {"cities": u(cities), "regions": u(regions), "districts": dist}
 
