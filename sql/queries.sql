@@ -28,6 +28,7 @@ LIMIT 10;
 
 -- name: 3_yearly_change_big_cities
 -- كم تغيّر سعر المتر السكني كل سنة في المدن الكبيرة؟  LAG تجيب قيمة السنة اللي قبلها
+-- تنبيه: التغيّر يتأثر بنوع وموقع العقارات اللي انباعت كل سنة، فلا نقول "نفس العقار ارتفع سعره"
 WITH yearly AS (
     SELECT city, year, MEDIAN(price_per_sqm) AS sqm_price
     FROM sales
