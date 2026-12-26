@@ -1,0 +1,83 @@
+{
+ "sales_files": 25,
+ "sales_raw_rows": 1439719,
+ "sales_after_empty_rows": 1439706,
+ "sales_after_exact_duplicates": 1439706,
+ "sales_repeated_ids_left": 0,
+ "sales_date_outside_file_quarter": 0,
+ "sales_without_area": 1,
+ "repeated_total_price": [
+  {
+   "date": "2020-02-11",
+   "region": "الرياض",
+   "price_sar": 31837504626.0,
+   "rows": 2,
+   "counted_too_much_sar": 31837504626.0,
+   "deal_ids": [
+    9668721,
+    9675186
+   ]
+  },
+  {
+   "date": "2020-05-14",
+   "region": "الرياض",
+   "price_sar": 12996688997.0,
+   "rows": 9,
+   "counted_too_much_sar": 103973511976.0,
+   "deal_ids": [
+    9941787,
+    9941986,
+    9941995,
+    9942020,
+    9942026,
+    9942033,
+    9942044,
+    9942081,
+    9942084
+   ]
+  },
+  {
+   "date": "2022-02-21",
+   "region": "القصيم",
+   "price_sar": 326250000.0,
+   "rows": 2,
+   "counted_too_much_sar": 326250000.0,
+   "deal_ids": [
+    16244236,
+    16244600
+   ]
+  }
+ ],
+ "rents_2019_2024": {
+  "raw_rows": 19954,
+  "after_exact_duplicates": 19954,
+  "rent_hidden_as_zero": 0,
+  "contracts_in_hidden": 0,
+  "contracts_total": 10648235
+ },
+ "rents_2025_2026": {
+  "raw_rows": 96494,
+  "after_exact_duplicates": 90496,
+  "rent_hidden_as_zero": 28229,
+  "contracts_in_hidden": 784349,
+  "contracts_total": 4147574,
+  "repeated_keys": 131
+ },
+ "city_spellings_merged": [
+  6116,
+  6020
+ ],
+ "district_spellings_merged": [
+  17952,
+  16937
+ ],
+ "tables": {
+  "sales": 1439706,
+  "rents_city": 43895,
+  "rents_district": 90428
+ },
+ "sales_dates": [
+  "2020-01-01",
+  "2026-03-31"
+ ]
+}
