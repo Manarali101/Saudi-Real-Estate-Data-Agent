@@ -1,4 +1,6 @@
-"""Everything the page shows before any question is typed: the district plan and the ready answers."""
+"""Everything the page shows before any question is typed: the city models and the ready answers.
+
+Run directly to write a single-file preview of the page that needs no server."""
 import json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
@@ -27,8 +29,8 @@ def boot():
     return {"plan": plan, "examples": ex}
 if __name__ == "__main__":
     import base64
-    b = boot() | {"demo": True}; h = (ROOT / "app/static/index.html").read_text()
+    b = boot() | {"demo": True}; h = (ROOT / "app/static/index.html").read_text(encoding="utf-8")
     h = h.replace("/*BOOT*/null", json.dumps(b, ensure_ascii=False).replace("</", "<\\/"))
     for n in [f"{n}-{f}-wght-normal.woff2" for n in ("reem-kufi", "readex-pro") for f in ("arabic", "latin")]:
         h = h.replace(f"static/{n}", "data:font/woff2;base64," + base64.b64encode((ROOT / "app/static" / n).read_bytes()).decode())
-    Path("/home/claude/deliver/Real_Estate_Agent_Preview.html").write_text(h); print(len(h), [len(v) for v in b["plan"].values()])
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else "preview.html"); out.write_text(h, encoding="utf-8"); print(len(h), [len(v) for v in b["plan"].values()])
