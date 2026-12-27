@@ -36,7 +36,7 @@ def column(tree, item, name):
     if "date_trunc" in t or "month(" in t or "month from" in t: return "الشهر", ""
     unit = next(((l, u) for k, l, u in MEASURES if re.search(rf"\b{k}\b", t)), None)
     if re.search(r"100(\.0)?\s*\*|\*\s*100", t):
-        return ("نسبة التغير" if re.search(r"-\s|lag\(", t) else "النسبة"), "%"
+        return ("النسبة" if not re.search(r"-\s|lag\(", t) else "نسبة التغير" if re.search(r"year|quarter|lag\(", t) else "نسبة الفرق"), "%"
     if unit:
         label, u = unit
         if u == "ريال": label = "وسيط قيمة الصفقة" if "median(" in t else "أعلى قيمة صفقة" if "max(" in t and "sum(" not in t else "إجمالي قيمة الصفقات" if "sum(" in t else "قيمة الصفقة"
@@ -48,7 +48,7 @@ def column(tree, item, name):
     if "count" in t or "properties" in t or "then 1" in t:
         inner = tree.sql(dialect="duckdb").lower()
         if re.search(r"count\(distinct district|count\(\*\)[^()]*from \(select district", inner): return "عدد الأحياء", "حي"
-        return "عدد الصفقات", "صفقة"
+        return ("التغير في عدد الصفقات" if re.search(r"[a-z_)] - [a-z_(]", t) else "عدد الصفقات"), "صفقة"
     return by_name(name)
 
 def basis(con, tree):

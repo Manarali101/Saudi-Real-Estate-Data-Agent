@@ -231,6 +231,19 @@ def enough_deals(sql):
     if "district" in place and "خارج حدود" not in named: t = t.where("district not in ('أخرى', 'خارج حدود الأحياء')")
     return t.sql(dialect="duckdb"), f"الترتيب للأماكن اللي فيها {MIN_DEALS} {'صفقة' if table == 'sales' else 'عقد'} أو أكثر، عشان صفقة وحدة غريبة ما تتصدر."
 
+HOMES = ("شقة", "استديو", "فيلا", "دور", "دوبلاكس")
+def yearly_rent(question, sql):
+    """"Rent" of a home means per year. The per-metre column is only for questions that mention the metre."""
+    if "avg_rent_per_sqm" in sql.lower() and not re.search(r"متر|مربع|م2", norm(question)) and any(f"'{u}'" in sql for u in HOMES):
+        return re.sub(r"avg_rent_per_sqm", "avg_rent", sql, flags=re.I)
+    return sql
+
+def period_note(sql):
+    if re.search(r"\b(year|deal_date|quarter)\b", sql, re.I): return None
+    t = sql.lower()
+    first = "2025" if "rents_district" in t else "2019" if "rents_city" in t else "2020"
+    return f"السؤال ما حدد سنة، فالحساب على كل الفترة من {first} إلى مارس 2026."
+
 def connect(path):
     con = duckdb.connect(str(path), read_only=True, config={"enable_external_access": "false", "memory_limit": "1GB", "threads": "2", "max_temp_directory_size": "0GB", "lock_configuration": "true"})
     return con
@@ -267,14 +280,17 @@ class Agent:
                 return out | {"action": "refuse", "message": a["message"] or "البيانات ما تكفي للإجابة على هذا السؤال."}
             try:
                 if a["action"] != "sql": raise ValueError("the reply was not valid JSON")
-                sql = guard(a["sql"]); note = None
+                sql = guard(yearly_rent(question, a["sql"])); note = None
                 try: better, note = enough_deals(sql)
                 except Exception: better = sql
                 cols, rows = run(self.con, better)
                 if better != sql and is_empty(rows): cols, rows = run(self.con, sql); note = None
                 elif better != sql: sql = better
+                note = " ".join(x for x in (note, period_note(sql)) if x) or None
                 step["rows"] = len(rows)
-                if is_empty(rows): raise ValueError("the query ran but returned nothing. Check place names, table and period. If the data does not cover it, use action refuse")
+                if is_empty(rows):
+                    shops = any(f"'{u}'" in sql for u in ("محل", "مكتب", "معرض تجاري"))
+                    raise ValueError("the query ran but returned nothing. Check place names, table and period. " + ("Shop and office rents are only in rents_city, column avg_rent_per_sqm, years 2019 to 2024. " if shops else "") + "If the data does not cover it, use action refuse")
                 return out | {"action": "answer", "sql": sql, "columns": cols, "rows": rows, "note": note}
             except Unsafe as e:
                 step["error"] = str(e)
