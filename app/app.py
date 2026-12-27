@@ -19,7 +19,7 @@ else:
     tokenizer = AutoTokenizer.from_pretrained(MODEL)
     model = AutoModelForMultimodalLM.from_pretrained(MODEL, dtype=torch.bfloat16).to("cuda").eval()
 
-    @spaces.GPU(duration=30)
+    @spaces.GPU(duration=20)
     def generate(messages):
         x = tokenizer.apply_chat_template(messages, tokenize=True, return_dict=True, return_tensors="pt",
                                           add_generation_prompt=True, enable_thinking=False).to("cuda")

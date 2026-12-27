@@ -168,8 +168,10 @@ let api=null
 async function ask(q){q=q.trim();if(!q)return $('#q').focus();$('#q').value=q;const c=B.examples.find(e=>e.question===q);if(c)return show(c)
  const A=$('#answer');A.textContent='';A.append(el('p','wait',B.demo?'هذي معاينة للتصميم، والأسئلة الجاهزة هي اللي تشتغل فيها.':'يكتب الاستعلام ويحسب…'));A.scrollIntoView({block:'start'});if(B.demo)return
  $('#go').disabled=true;try{if(!api){const{Client}=await import('./static/gradio-client.min.js');api=await Client.connect(location.origin+location.pathname)}const r=await api.predict('/ask',{question:q});show(JSON.parse(r.data[0]))}
- catch(e){A.textContent='';const t=String(e?.message||e),x=el('div','wait');x.append(el('p','',/quota|GPU/i.test(t)?'خلص الوقت المجاني للحساب اليوم. الأسئلة الجاهزة والمخطط يشتغلون، وتقدر ترجع بكرة.':'انقطع الاتصال. اضغط «احسب الجواب» مرة ثانية.'));A.append(x)}finally{$('#go').disabled=false}}
+ catch(e){A.textContent='';const t=String(e?.message||e),x=el('div','wait');if(/quota|limit/i.test(t)){x.append(el('p','','خلص رصيدك المجاني من الأسئلة الجديدة اليوم. الأسئلة الجاهزة والمجسم يشتغلون دايم.'));if(!location.ancestorOrigins?.length||!/huggingface/.test(location.ancestorOrigins[0])){const a=el('a','','افتح السؤال في Hugging Face وسجّل دخولك لرصيد أكبر');a.href='https://huggingface.co/spaces/manarkill/saudi-real-estate-agent?q='+encodeURIComponent(q);a.target='_top';a.style.color='var(--brassink)';x.append(a)}}
+ else x.append(el('p','','انقطع الاتصال. اضغط «احسب الجواب» مرة ثانية.'));A.append(x)}finally{$('#go').disabled=false}}
 B.examples.forEach(e=>{const l=el('li'),b=el('button','',e.question);b.onclick=()=>ask(e.question);l.append(b);$('#eg').append(l)})
+{const u=new URLSearchParams(location.search).get('q');if(u)ask(u.slice(0,300))}
 $('#f').onsubmit=e=>{e.preventDefault();ask($('#q').value)};$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(e.target.value)}}
 </script>
 </body></html>
