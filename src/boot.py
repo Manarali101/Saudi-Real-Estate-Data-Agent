@@ -28,7 +28,6 @@ if __name__ == "__main__":
     import base64
     b = boot() | {"demo": True}; h = (ROOT / "app/static/index.html").read_text()
     h = h.replace("/*BOOT*/null", json.dumps(b, ensure_ascii=False).replace("</", "<\\/"))
-    for f in ("arabic", "latin"):
-        n = f"alexandria-{f}-wght-normal.woff2"
+    for n in [f"{n}-{f}-wght-normal.woff2" for n in ("reem-kufi", "readex-pro") for f in ("arabic", "latin")]:
         h = h.replace(f"static/{n}", "data:font/woff2;base64," + base64.b64encode((ROOT / "app/static" / n).read_bytes()).decode())
     Path("/home/claude/deliver/Real_Estate_Agent_Preview.html").write_text(h); print(len(h), [len(v) for v in b["plan"].values()])
