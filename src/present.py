@@ -70,7 +70,7 @@ def present(con, out):
     labels = [c[0] for c in cols]
     if len(rows) == 1: chart = "number"
     elif len(vals) == 1 and dims and all(labels[i] in ("السنة", "الربع", "الشهر", "التاريخ") for i in dims): chart = "line"
-    elif len(vals) == 1 and len(dims) == 1 and len(rows) <= 25: chart = "bars"
+    elif len(vals) == 1 and len(dims) == 1: chart = "bars"
     else: chart = "table"
     b = basis(con, tree) if len(rows) == 1 and cols[0][1] not in ("صفقة", "عقد") else None
     return {"columns": [{"label": l, "unit": u} for l, u in cols], "dims": dims, "vals": vals, "chart": chart, "basis": b}

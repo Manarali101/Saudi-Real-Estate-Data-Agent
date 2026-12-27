@@ -213,6 +213,24 @@ def guard(sql):
         if name not in FUNCTIONS: raise ValueError(f"function {name} is not available, use plain aggregates")
     return sql.strip().rstrip(";")
 
+MIN_DEALS = 30
+def enough_deals(sql):
+    """A price or rent ranking of places counts only places with at least MIN_DEALS deals or contracts.
+    One odd deal must not put a district on top. Leaves the query alone if it already sets its own minimum."""
+    t = sqlglot.parse_one(sql, read="duckdb")
+    if not isinstance(t, exp.Select) or len(list(t.find_all(exp.Select))) > 1 or not t.args.get("order") or not t.args.get("group") or t.args.get("having"): return sql, None
+    names = {c.name.lower() for g in t.args["group"].expressions for c in ([g] if isinstance(g, exp.Column) else [t.selects[int(g.name) - 1]] if g.is_int else [])  for c in c.find_all(exp.Column)}
+    text = " ".join(e.sql().lower() for e in t.selects)
+    price = re.search(r"(median|avg|quantile\w*)\(\s*(price_|avg_rent)|avg_rent\w*\s*\*\s*contracts", text)
+    place = names & {"district", "city"}
+    if not price or not place or names - {"district", "city", "region"}: return sql, None
+    named = t.args.get("where").sql().lower() if t.args.get("where") else ""
+    if re.search(r"\b(%s)\s+in\s*\(" % "|".join(place), named) and " not " not in named: return sql, None       # the visitor named the places
+    table = t.find(exp.Table).name.lower()
+    t = t.having(f"{'count(*)' if table == 'sales' else 'sum(contracts)'} >= {MIN_DEALS}")
+    if "district" in place and "خارج حدود" not in named: t = t.where("district not in ('أخرى', 'خارج حدود الأحياء')")
+    return t.sql(dialect="duckdb"), f"الترتيب للأماكن اللي فيها {MIN_DEALS} {'صفقة' if table == 'sales' else 'عقد'} أو أكثر، عشان صفقة وحدة غريبة ما تتصدر."
+
 def connect(path):
     con = duckdb.connect(str(path), read_only=True, config={"enable_external_access": "false", "memory_limit": "1GB", "threads": "2", "max_temp_directory_size": "0GB", "lock_configuration": "true"})
     return con
@@ -249,10 +267,15 @@ class Agent:
                 return out | {"action": "refuse", "message": a["message"] or "البيانات ما تكفي للإجابة على هذا السؤال."}
             try:
                 if a["action"] != "sql": raise ValueError("the reply was not valid JSON")
-                sql = guard(a["sql"]); cols, rows = run(self.con, sql)
+                sql = guard(a["sql"]); note = None
+                try: better, note = enough_deals(sql)
+                except Exception: better = sql
+                cols, rows = run(self.con, better)
+                if better != sql and is_empty(rows): cols, rows = run(self.con, sql); note = None
+                elif better != sql: sql = better
                 step["rows"] = len(rows)
                 if is_empty(rows): raise ValueError("the query ran but returned nothing. Check place names, table and period. If the data does not cover it, use action refuse")
-                return out | {"action": "answer", "sql": sql, "columns": cols, "rows": rows}
+                return out | {"action": "answer", "sql": sql, "columns": cols, "rows": rows, "note": note}
             except Unsafe as e:
                 step["error"] = str(e)
                 return out | {"action": "refuse", "message": "مسموح لي أقرأ البيانات فقط."}

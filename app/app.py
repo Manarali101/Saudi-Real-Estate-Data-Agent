@@ -30,7 +30,7 @@ else:
 agent = Agent(ROOT / "data/realestate.duckdb", generate)
 BOOT = boot()
 LOCK, CACHE = threading.Lock(), OrderedDict()
-KEEP = ("question", "places", "action", "sql", "message", "options", "columns", "rows")
+KEEP = ("question", "places", "action", "sql", "message", "options", "note", "columns", "rows")
 
 def pack(out):
     o = {k: out.get(k) for k in KEEP} | {"steps": [{"attempt": s["attempt"]} for s in out["steps"]]}
