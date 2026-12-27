@@ -1,0 +1,6 @@
+torch
+torchvision
+transformers>=5.5
+accelerate
+duckdb==2.0.1
+sqlglot==30.41.0

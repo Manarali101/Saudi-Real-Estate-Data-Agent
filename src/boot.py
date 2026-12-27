@@ -2,7 +2,7 @@
 import json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src"))
-from engine import connect, run
+from engine import Places, connect, run
 from present import present
 EXAMPLES = [34, 46, 70, 78, 92, 108]
 def view(con, out):
@@ -22,6 +22,7 @@ def boot():
     for i in EXAMPLES:
         r = runs[i]; o = {k: r.get(k) for k in ("question", "places", "steps", "action", "sql", "message", "columns", "rows")}
         if o["action"] == "answer": o["columns"], o["rows"] = run(con, o["sql"])
+        if o["action"] == "clarify": o |= Places(con).hint(o["question"])[1]
         o["view"] = view(con, o); o["steps"] = [{"attempt": s["attempt"]} for s in o["steps"]]; ex.append(o)
     return {"plan": plan, "examples": ex}
 if __name__ == "__main__":

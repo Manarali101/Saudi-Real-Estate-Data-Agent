@@ -21,7 +21,7 @@ h1,h2,h3{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;margin:
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
 .top .by{font-size:16px}.top nav{display:flex;gap:28px}.top a{color:var(--stone2);text-decoration:none;font-size:15px}.top a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 .stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;gap:0 12px;padding-bottom:92px}
-h1{font-size:66px;line-height:1.28;font-weight:600;letter-spacing:0}
+h1{font-size:clamp(46px,4.85vw,66px);line-height:1.28;font-weight:600;letter-spacing:0}
 .lead{margin:18px 0 30px;color:var(--stone2);max-width:36ch;font-size:17px}
 .pick{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tabs{display:flex;background:var(--deep);border-radius:8px;padding:4px}.tabs button{border:0;background:none;color:var(--stone2);padding:5px 16px;border-radius:6px;white-space:nowrap}.tabs button:hover{color:#fff}.tabs [aria-pressed=true]{background:var(--stone);color:var(--ink);font-weight:500}
@@ -39,7 +39,7 @@ select{appearance:none;background:var(--deep) url("data:image/svg+xml,%3Csvg xml
 /* question bar sits across the table edge */
 #f{position:relative;z-index:3;margin-top:-52px;background:#fff;border-radius:14px;box-shadow:0 18px 44px -18px rgba(36,24,19,.5),0 0 0 1px var(--line);display:flex;align-items:center;gap:14px;padding:14px 14px 14px 14px}
 #f:focus-within{box-shadow:0 18px 44px -18px rgba(36,24,19,.5),0 0 0 3px var(--brass)}
-textarea{flex:1;min-width:0;border:0;resize:none;background:none;outline:0;padding:12px 16px;font-size:20px;line-height:1.6;height:56px}textarea::placeholder{color:#7D6E65}
+textarea{flex:1;min-width:0;border:0;resize:none;background:none;outline:0;padding:12px 16px;font-size:20px;line-height:1.6;height:56px}textarea:focus-visible{outline:0}textarea::placeholder{color:#7D6E65}
 #go{border:0;border-radius:9px;background:var(--ink);color:#fff;font-weight:500;font-size:18px;padding:13px 34px;white-space:nowrap}#go:hover{background:#4B372C}#go:disabled{background:#8A7A70;cursor:wait}
 .try{padding-block:26px 8px;display:grid;grid-template-columns:auto 1fr;gap:4px 34px}.try p{margin:0;padding-top:7px;font-weight:500}
 .eg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.eg button{width:100%;text-align:right;background:none;border:0;padding:7px 0;color:var(--mid)}.eg button:hover{color:var(--brassink);text-decoration:underline;text-underline-offset:6px}
@@ -47,12 +47,12 @@ textarea{flex:1;min-width:0;border:0;resize:none;background:none;outline:0;paddi
 #answer{scroll-margin-top:20px}#answer:empty{display:none}
 .sheet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 56px;padding-block:44px 8px}
 .said{color:var(--mid);margin:0;font-size:17px}.num{font:600 84px/1.3 "Reem Kufi";margin:4px 0 0}.num small{font:400 22px "Readex Pro";margin-inline-start:14px}.what{margin:2px 0 0;font-size:18px}.title{font-size:29px;font-weight:600;line-height:1.5;margin:4px 0 18px}
-.note{background:#FBF3E2;border-radius:8px;padding:10px 16px;margin:18px 0 0}
+.towns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.towns button{border:1px solid var(--ink);background:#fff;border-radius:8px;padding:8px 20px}.towns button:hover{background:var(--ink);color:#fff}.note{background:#FBF3E2;border-radius:8px;padding:10px 16px;margin:18px 0 0}
 .how{align-self:start}.how h3{font-size:21px;margin-bottom:12px}.how ol{margin:0;padding:0;list-style:none;counter-reset:s}.how li{counter-increment:s;position:relative;padding-inline-start:46px;padding-bottom:20px}.how li::before{content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:28px;height:28px;line-height:28px;text-align:center;background:var(--walnut);color:var(--stone);border-radius:6px;font-size:15px}.how li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:13px;top:35px;bottom:4px;width:2px;background:var(--line)}
 .how li b{font-weight:500}.how li span{display:block;color:var(--mid);font-size:15px}
 pre{direction:ltr;text-align:left;background:var(--deep);color:#EFE6DC;border-radius:8px;padding:14px 18px;margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.7 Consolas,Menlo,"DejaVu Sans Mono",monospace;max-height:290px;overflow:auto}
 .shown{background:var(--walnut);border-radius:14px;padding:22px 16px 14px;margin-top:26px}.shown p{margin:0;text-align:center;color:var(--stone2);font-size:15px}
-svg text{font-variant-numeric:tabular-nums}
+svg .n{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}svg text{font-variant-numeric:tabular-nums}
 .bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:16px;align-items:center;margin:11px 0}.bar .t{height:32px;display:flex;align-items:center;gap:12px}.bar .t i{display:block;height:100%;background:#7A5B49;min-width:2px;border-radius:5px 0 0 5px}.bar:first-child .t i{background:var(--brass)}.bar .t b{font-weight:500;font-size:17px;white-space:nowrap}
 table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:10px 10px;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--mid)}td{font-variant-numeric:tabular-nums}.tw{max-height:420px;overflow:auto}
 details{margin-top:16px}summary{cursor:pointer;color:var(--brassink);font-weight:500}.wait{padding:36px 0 0;font-size:20px}
@@ -96,6 +96,7 @@ footer{background:var(--walnut);color:var(--stone2);margin-top:56px;padding-bloc
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const B=window.BOOT||await(await fetch('boot')).json()
 const AR_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const nf=(v,d=0)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d})
 function val(v,u){if(v==null)return'غير متوفر';if(typeof v!=='number')return String(v);const a=Math.abs(v)
  if(u==='%')return nf(v,1)+'%';if(u.startsWith('ريال')&&a>=1e9)return nf(v/1e9,1)+' مليار';if(a>=1e6&&u!=='صفقة'&&u!=='عقد')return nf(v/1e6,1)+' مليون';return nf(v,a<100?1:0)}
@@ -142,7 +143,7 @@ for(const[n,k,t]of[['Gemma 4 12B، المستخدم هنا',84,'فصحى 35/36،
 function line(rows,P){const v=P.vals[0],u=P.columns[v].unit,W=innerWidth<900?370:680,H=innerWidth<900?250:300,L=20,R=20,T=44,Bt=44,ys=rows.map(r=>r[v]),mx=Math.max(...ys),n=rows.length
  const x=i=>L+24+(n<2?0:i*(W-L-R-48)/(n-1)),y=a=>T+(1-a/mx)*(H-T-Bt),lab=r=>P.dims.map(i=>P.columns[i].label==='الربع'&&P.dims.length>1?'ر'+r[i]:dim(r[i],P.columns[i].label)).reverse().join(' ')
  const every=Math.ceil(n/(W<400?(P.dims.length>1?4:6):9)),show=i=>n<=(W<400?6:7)||i===0||i===n-1||ys[i]===mx||ys[i]===Math.min(...ys)
- return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${P.columns[v].label}"><line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#C9BEB5"/><polyline fill="none" stroke="#7A5B49" stroke-width="2.5" points="${ys.map((a,i)=>x(i)+','+y(a)).join(' ')}"/>${ys.map((a,i)=>`<g><circle cx="${x(i)}" cy="${y(a)}" r="5" fill="${i===n-1?'#D9A441':'#7A5B49'}" stroke="#fff" stroke-width="2"/><rect x="${x(i)-22}" y="0" width="44" height="${H}" fill="transparent"><title>${lab(rows[i])}: ${val(a,u)}</title></rect>${show(i)?`<text x="${x(i)}" y="${y(a)-14}" text-anchor="middle" font-size="15" font-weight="600" fill="#271B15" direction="rtl">${val(a,u)}</text>`:''}${i%every===0||i===n-1&&i%every>every/2?`<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="14" fill="#6A5B52" direction="rtl">${lab(rows[i])}</text>`:''}</g>`).join('')}</svg>`}
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(P.columns[v].label)}"><line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#C9BEB5"/><polyline fill="none" stroke="#7A5B49" stroke-width="2.5" points="${ys.map((a,i)=>x(i)+','+y(a)).join(' ')}"/>${ys.map((a,i)=>`<g><circle cx="${x(i)}" cy="${y(a)}" r="5" fill="${i===n-1?'#D9A441':'#7A5B49'}" stroke="#fff" stroke-width="2"/><rect x="${x(i)-22}" y="0" width="44" height="${H}" fill="transparent"><title>${esc(lab(rows[i]))}: ${val(a,u)}</title></rect>${show(i)?`<text x="${x(i)}" y="${y(a)-14}" text-anchor="middle" class="n" font-size="15" font-weight="600" fill="#271B15" direction="rtl">${val(a,u)}</text>`:''}${i%every===0||i===n-1&&i%every>every/2?`<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="14" fill="#6A5B52" direction="rtl">${esc(lab(rows[i]))}</text>`:''}</g>`).join('')}</svg>`}
 function bars(rows,P){const v=P.vals[0],d=P.dims[0],u=P.columns[v].unit,mx=Math.max(...rows.map(r=>Math.abs(r[v]||0))),b=el('div');for(const r of rows){const e=el('div','bar'),t=el('div','t'),i=el('i');i.style.width=Math.abs(r[v]||0)/mx*68+'%';t.append(i,el('b','',val(r[v],u)));e.append(el('span','',dim(r[d],P.columns[d].label)),t);b.append(e)}return b}
 function table(rows,P){const w=el('div','tw'),t=el('table'),h=el('tr');P.columns.forEach(c=>h.append(el('th','',c.label+(c.unit&&c.unit!=='%'?` (${c.unit})`:''))));t.append(h);for(const r of rows){const e=el('tr');r.forEach((x,i)=>e.append(el('td','',P.vals.includes(i)?(P.columns[i].unit==='%'?nf(x,1)+'%':nf(x,Math.abs(x)<100?2:0)):dim(x,P.columns[i].label))));t.append(e)}w.append(t);return w}
 const pretty=s=>s.replace(/\s+/g,' ').replace(/ (from|where|group by|having|order by|limit|union all)\b/gi,'\n$1').replace(/ and (?!\d)/gi,'\n  and ')
@@ -150,21 +151,23 @@ function show(o){const A=$('#answer');A.textContent='';const s=el('div','sheet')
  if(o.action==='answer'){const P=o.view,r=o.rows
   if(P.chart==='number'){if(P.dims.length){m.append(el('p','num',P.dims.map(i=>dim(r[0][i],P.columns[i].label)).join('، ')));P.vals.forEach(i=>m.append(el('p','what',`${P.columns[i].label}: ${val(r[0][i],P.columns[i].unit)}${P.columns[i].unit==='%'?'':' '+P.columns[i].unit}`)))}
    else P.vals.forEach(i=>{const n=el('p','num',val(r[0][i],P.columns[i].unit)),u=P.columns[i].unit;if(u!=='%')n.append(el('small','',u));m.append(n,el('p','what',P.columns[i].label))})
+   if(P.columns.some(c=>c.label==='نسبة التغير')&&/price_/.test(o.sql))m.append(el('p','note','النسبة تتأثر بنوع العقارات اللي انباعت كل سنة، وما تعني إن نفس العقار تغير سعره بهذا القدر.'))
    if(P.basis){m.append(el('p','what',P.basis));if(P.few)m.append(el('p','note','عدد الصفقات قليل، فالرقم ممكن يتغير كثير مع صفقة أو صفقتين.'))}}
-  else{const v=P.vals[0];m.append(el('h2','title',P.chart==='table'?'النتيجة':P.columns[v].label+(P.columns[v].unit==='%'?'':`، ${P.columns[v].unit}`)));if(P.chart==='line'){const d=el('div');d.innerHTML=line(r,P);m.append(d)}else m.append(P.chart==='bars'?bars(r,P):table(r,P));if(P.chart!=='table'){const d=el('details');d.append(el('summary','','اعرض الأرقام في جدول'),table(r,P));m.append(d)}}
+  else{const v=P.vals[0];m.append(el('h2','title',P.chart==='table'?'النتيجة':P.columns[v].label+(P.columns[v].unit.startsWith('ريال')||P.columns[v].unit==='متر مربع'?`، ${P.columns[v].unit}`:'')));if(P.chart==='line'){const d=el('div');d.innerHTML=line(r,P);m.append(d)}else m.append(P.chart==='bars'?bars(r,P):table(r,P));if(P.chart!=='table'){const d=el('details');d.append(el('summary','','اعرض الأرقام في جدول'),table(r,P));m.append(d)}}
  }else{m.append(el('h2','title',o.action==='clarify'?'السؤال ناقصه المدينة':o.action==='refuse'?'ما أقدر أجاوب على هذا':'ما ضبط الحساب'),el('p','what',o.message))
+  if(o.options?.length){const w=el('div','towns');for(const c of o.options){const b=el('button','',c);b.onclick=()=>ask(o.question.replace(/[؟?.\s]+$/,'')+' في '+c+'؟');w.append(b)}m.append(w)}
   if(o.action==='failed')m.append(el('p','note','جرّب تكتب السؤال بشكل أبسط، مع المدينة والسنة.'))}
  const hits=o.action==='answer'&&o.view.columns.some(c=>c.label==='الحي')?o.rows.map(r=>r[o.view.columns.findIndex(c=>c.label==='الحي')]):(o.places||'').includes('district')&&o.action==='answer'?[...o.places.matchAll(/district = '([^']+)'/g)].map(x=>x[1]):[],town=(o.places||'').match(/city = '([^']+)'/)?.[1],seen=hits.filter(d=>B.plan[town]?.some(x=>x.d===d));if(seen.length){const w=el('div','shown'),x=el('div','dimmed');w.append(x,el('p','',seen.length>1?`مبانيها في مجسم ${town}. الارتفاع سعر المتر السكني في 2025.`:`${seen[0]} في مجسم ${town}. الارتفاع سعر المتر السكني في 2025.`));m.append(w);build(x,town,seen,null,small()?34:99)}
  h.append(el('h3','','كيف طلع الجواب'));const l=el('ol'),li=(a,b)=>{const e=el('li');e.append(el('b','',a));if(b)e.append(el('span','',b));l.append(e);return e}
- const pl=(o.places||'').split('\n').filter(Boolean).map(x=>({city:'مدينة',region:'منطقة',district:'حي'}[x.split(' ')[0]]||'')+' '+[...x.matchAll(/'([^']+)'/g)].map(z=>z[1]).join(' أو ')).join('، ')
+ const pl=(o.places||'').split('\n').filter(x=>x&&!/'(أخرى|خارج حدود الأحياء)'/.test(x)).map(x=>({city:'مدينة',region:'منطقة',district:'حي'}[x.split(' ')[0]]||'')+' '+[...x.matchAll(/'([^']+)'/g)].map(z=>z[1]).join(' أو ')).join('، ')
  li('المكان اللي فهمه',pl||'المملكة كاملة')
  if(o.action==='answer'){li('كتب استعلام وشغّله',o.steps.length>1?`طلع خطأ في المحاولة الأولى، وصلّحه في المحاولة ${o.steps.length}.`:'').append(el('pre','',pretty(o.sql)));li('الرقم من قاعدة البيانات','النموذج يكتب الاستعلام بس، وما يكتب الأرقام.')}
- else li(o.action==='clarify'?'لقى الحي في أكثر من مدينة':'توقف قبل ما يخمّن',o.action==='clarify'?'اكتب السؤال مرة ثانية مع اسم المدينة.':'')
+ else li(o.action==='clarify'?'لقى الحي في أكثر من مدينة':'توقف قبل ما يخمّن',o.action==='clarify'?'اختر المدينة، أو اكتب السؤال مرة ثانية مع اسمها.':'')
  h.append(l);s.append(m,h);A.append(s);A.scrollIntoView({block:'start'})}
 let api=null
 async function ask(q){q=q.trim();if(!q)return $('#q').focus();$('#q').value=q;const c=B.examples.find(e=>e.question===q);if(c)return show(c)
  const A=$('#answer');A.textContent='';A.append(el('p','wait',B.demo?'هذي معاينة للتصميم، والأسئلة الجاهزة هي اللي تشتغل فيها.':'يكتب الاستعلام ويحسب…'));A.scrollIntoView({block:'start'});if(B.demo)return
- $('#go').disabled=true;try{if(!api){const{Client}=await import('https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js');api=await Client.connect(location.origin+location.pathname)}const r=await api.predict('/ask',{question:q});show(JSON.parse(r.data[0]))}
+ $('#go').disabled=true;try{if(!api){const{Client}=await import('./static/gradio-client.min.js');api=await Client.connect(location.origin+location.pathname)}const r=await api.predict('/ask',{question:q});show(JSON.parse(r.data[0]))}
  catch(e){A.textContent='';const t=String(e?.message||e),x=el('div','wait');x.append(el('p','',/quota|GPU/i.test(t)?'خلص الوقت المجاني للحساب اليوم. الأسئلة الجاهزة والمخطط يشتغلون، وتقدر ترجع بكرة.':'انقطع الاتصال. اضغط «احسب الجواب» مرة ثانية.'));A.append(x)}finally{$('#go').disabled=false}}
 B.examples.forEach(e=>{const l=el('li'),b=el('button','',e.question);b.onclick=()=>ask(e.question);l.append(b);$('#eg').append(l)})
 $('#f').onsubmit=e=>{e.preventDefault();ask($('#q').value)};$('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(e.target.value)}}

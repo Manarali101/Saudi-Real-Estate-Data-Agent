@@ -1,0 +1,4 @@
+duckdb==2.0.1
+sqlglot==30.41.0
+pandas
+gradio==6.34.0

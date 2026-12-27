@@ -41,6 +41,7 @@ class Places:
             self.region[norm(r)] = r
         for c, d in con.execute("select distinct city,district from sales union select distinct city,district from rents_district").fetchall():
             self.district.setdefault(norm(d), {}).setdefault(d, set()).add(c)
+        self.busy = {(c, norm(d)) for c, d in con.execute("select city,district from sales group by 1,2 having count(*)>=300").fetchall()}
         self.known = {norm(d) for (d,) in con.execute("select district from sales group by 1 having count(*)>=3000").fetchall()}
         big = con.execute("select city from sales group by 1 order by count(*) desc limit 60").fetchall()
         self.big = [c for (c,) in big]
@@ -55,6 +56,9 @@ class Places:
                 if k in table: return table[k], n
         return None, 0
 
+    def _place_after_ba(self, toks, i):
+        return any(" ".join([h] + toks[i + 1:i + n]) in self.city for h in strip_prefix(toks[i])[1:] for n in (1, 2, 3))
+
     def find(self, question):
         toks = [t for t in norm(question).split() if t not in ("بالكامل", "كامل", "كاملا")]
         cities, regions, dist, used = [], [], [], set()
@@ -68,8 +72,7 @@ class Places:
         while i < len(toks):                                  # district after the word حي
             if toks[i] in DISTRICT_WORDS and i + 1 < len(toks):
                 d, n = self._match(toks, i + 1, self.district)
-                nxt = toks[i + 1]                             # "اي حي بالرياض": الرياض is where, not the district
-                if d and nxt[:2] == "با" and any(t in self.city for t in strip_prefix(nxt)[1:]): d = None
+                if d and self._place_after_ba(toks, i + 1): d = None   # "اغلى حي بجدة": جدة is where, not the district
                 if d: dist.append(d); used |= set(range(i, i + 1 + n)); i += n
             i += 1
         i = 0
@@ -80,13 +83,18 @@ class Places:
                 if c and n >= m and not used & set(range(i, i + n)): cities.append(c); used |= set(range(i, i + n)); i += n; continue
                 if r and not used & set(range(i, i + m)): regions.append(r); used |= set(range(i, i + m)); i += m; continue
             i += 1
+        # small towns share names with big-city districts: "بالروضة جدة" is the district, "بالروضة" alone needs a question
+        for c in [c for c in cities if c not in self.big and norm(c) in self.district]:
+            homes = set().union(*self.district[norm(c)].values()) - {c}
+            if homes & (set(cities) - {c}) or (len(cities) == 1 and not dist and norm(c) in self.known):
+                cities.remove(c); dist.append(self.district[norm(c)])
         i = 0
         while cities and i < len(toks):                       # a district without حي, only inside a named city
             bare = next((t for t in strip_prefix(toks[i]) if t.startswith("ال")), toks[i])
-            if i not in used and len(toks[i]) > 3:
+            if i not in used:
                 d, n = self._match(toks, i, self.district)
                 d = d and {k: v & set(cities) for k, v in d.items() if v & set(cities)}
-                if d and (n > 1 or bare.startswith("ال")) and bare not in COMMON: dist.append(d); used |= set(range(i, i + n)); i += n; continue
+                if d and bare not in COMMON and (n > 1 or len(toks[i]) > 3 and bare.startswith("ال") or any((c, t) in self.busy for c in cities for t in strip_prefix(toks[i]))): dist.append(d); used |= set(range(i, i + n)); i += n; continue
             i += 1
         if not (cities or regions or dist):                   # "كم المتر في النرجس": a well-known district on its own
             for i, t in enumerate(toks):
@@ -107,10 +115,10 @@ class Places:
             homes = set().union(*d.values())
             if not p["cities"] and not p["regions"] and len(homes) > 1:
                 top = [c for c in self.big if c in homes][:4]
-                ask = f"حي {names[0]} موجود في أكثر من مدينة. أي مدينة تقصد؟ مثلًا: {'، '.join(top)}."
+                ask = {"message": f"حي {names[0]} موجود في {len(homes)} مدينة. أي مدينة تقصد؟", "options": top}
         return "\n".join(dict.fromkeys(lines)), ask
 
-COMMON = {norm(w) for w in "السكني السكنية التجاري التجارية الزراعي الزراعية الشقق الشقة العام السنة الربع الاول الثاني الثالث الرابع الصفقات العقارات العقارية المتر المدينة المنطقة المملكة الاعلى الاكثر الأراضي الاحياء الايجار السوق اللي الحين الواحد الفترة المربع المتوسط الوسيط".split()}
+COMMON = {norm(w) for w in "السكني السكنية التجاري التجارية الزراعي الزراعية الشقق الشقة العام السنة الربع الاول الثاني الثالث الرابع الصفقات العقارات العقارية المتر المدينة المنطقة المملكة الاعلى الاكثر الأراضي الاحياء الايجار السوق اللي الحين الواحد الفترة المربع المتوسط الوسيط أخرى أحد مشرف جبره نجد هجر واسط اركان تيه مخطط".split()}
 
 # ---------------------------------------------------------------- prompt
 SYSTEM = """You are a data analyst. You turn Arabic questions (formal or Saudi dialect) about Saudi real estate into ONE DuckDB SQL query.
@@ -176,10 +184,16 @@ def parse(text):
 
 # ---------------------------------------------------------------- safety
 class Unsafe(ValueError): pass
-READS = re.compile(r"^(read_|parquet|sniff|glob|duckdb_|pragma|getenv|query|sqlite|postgres|mysql|iceberg|delta)", re.I)
+FUNCTIONS = set("""AND OR XOR CASE IF COALESCE NULLIF GREATEST LEAST CAST TRY_CAST ABS ROUND FLOOR CEIL SQRT SAFE_DIVIDE
+    COUNT COUNT_IF SUM AVG MEDIAN MIN MAX STDDEV STDDEV_SAMP STDDEV_POP VARIANCE QUANTILE QUANTILE_CONT PERCENTILE_CONT PERCENTILE_DISC APPROX_QUANTILE MODE
+    ANY_VALUE FIRST LAST ARG_MAX ARG_MIN MAX_BY MIN_BY
+    ROW_NUMBER RANK DENSE_RANK LAG LEAD FIRST_VALUE LAST_VALUE NTILE PERCENT_RANK
+    YEAR QUARTER MONTH DAY DAY_OF_WEEK DAYOFWEEK EXTRACT DATE_PART DATE_TRUNC TIMESTAMP_TRUNC DATE DATE_DIFF DATEDIFF MAKE_DATE STRFTIME TIME_TO_STR MONTHNAME LAST_DAY TS_OR_DS_TO_DATE CURRENT_DATE
+    LOWER UPPER TRIM CONCAT EXISTS""".split())
 
 def guard(sql):
-    """Only one SELECT over the three tables. Anything else is refused before it reaches the database."""
+    """Only one SELECT over the three tables, using functions from a known list. Anything else stops here."""
+    if len(sql) > 4000: raise Unsafe("query too long")
     try: trees = [t for t in sqlglot.parse(sql, read="duckdb") if t is not None]
     except sqlglot.errors.SqlglotError as e: raise ValueError("syntax: " + str(e).split("\n")[0][:200])
     if len(trees) != 1 or not isinstance(trees[0], (exp.Select, exp.SetOperation)):
@@ -187,21 +201,24 @@ def guard(sql):
     t = trees[0]
     if any(t.find_all(exp.Insert, exp.Update, exp.Delete, exp.Drop, exp.Create, exp.Command, exp.Copy, exp.Into)):
         raise Unsafe("only a single SELECT is allowed")
+    if any(w.args.get("recursive") for w in t.find_all(exp.With)): raise Unsafe("recursive queries are not allowed")
     ctes = {c.alias_or_name.lower() for c in t.find_all(exp.CTE)}
-    for tb in t.find_all(exp.Table):
+    used = list(t.find_all(exp.Table))
+    for tb in used:
         if isinstance(tb.this, exp.Func) or not tb.name: raise Unsafe("table functions are not allowed")
         if tb.db or tb.catalog or tb.name.lower() not in TABLES | ctes: raise Unsafe(f"unknown table {tb.name}")
+    if not any(tb.name.lower() in TABLES for tb in used): raise Unsafe("the query does not read the data")
     for f in t.find_all(exp.Func):
-        name = f.name if isinstance(f, exp.Anonymous) else f.sql_name()
-        if READS.match(name or ""): raise Unsafe(f"function {name} is not allowed")
+        name = (f.name if isinstance(f, exp.Anonymous) else f.sql_name()).upper()
+        if name not in FUNCTIONS: raise ValueError(f"function {name} is not available, use plain aggregates")
     return sql.strip().rstrip(";")
 
 def connect(path):
-    con = duckdb.connect(str(path), read_only=True, config={"enable_external_access": "false", "memory_limit": "2GB", "lock_configuration": "true"})
+    con = duckdb.connect(str(path), read_only=True, config={"enable_external_access": "false", "memory_limit": "1GB", "threads": "2", "max_temp_directory_size": "0GB", "lock_configuration": "true"})
     return con
 
 def run(con, sql, seconds=10):
-    cur = con.cursor()
+    cur = con.cursor()                                   # one cursor per query, so visitors do not share state
     timer = threading.Timer(seconds, cur.interrupt); timer.start()
     try:
         r = cur.execute(sql)
@@ -222,7 +239,7 @@ class Agent:
     def ask(self, question):
         hint, ask = self.places.hint(question) if self.use_places else ("", None)
         out = {"question": question, "places": hint, "steps": []}
-        if ask: return out | {"action": "clarify", "message": ask}
+        if ask: return out | {"action": "clarify"} | ask
         msgs = build_messages(question, hint)
         for attempt in range(self.retries + 1):
             text = self.llm(msgs); a = parse(text)

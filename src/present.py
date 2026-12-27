@@ -11,6 +11,13 @@ DIMS = {"year": "السنة", "quarter": "الربع", "month": "الشهر", "c
 MEASURES = [("avg_rent_per_sqm", "متوسط إيجار المتر", "ريال للمتر في السنة"), ("avg_rent", "متوسط الإيجار السنوي", "ريال في السنة"),
             ("price_per_sqm", "سعر المتر", "ريال للمتر"), ("price_sar", "قيمة الصفقات", "ريال"), ("area_sqm", "المساحة", "متر مربع")]
 
+PLAIN = {"price_sar": ("قيمة الصفقة", "ريال"), "area_sqm": ("المساحة", "متر مربع"), "price_per_sqm": ("سعر المتر", "ريال للمتر"), "contracts": ("عدد عقود الإيجار", "عقد"),
+         "avg_rent": ("متوسط الإيجار السنوي", "ريال في السنة"), "avg_rent_per_sqm": ("متوسط إيجار المتر", "ريال للمتر في السنة")}
+
+def by_name(name):
+    n = name.lower()
+    return (DIMS[n], "") if n in DIMS else PLAIN.get(n, ("القيمة", ""))
+
 def expand(tree, e, depth=0):
     """Replace names that are only aliases by what they stand for."""
     text = e.sql(dialect="duckdb")
@@ -38,11 +45,11 @@ def column(tree, item, name):
         if re.search(r"abs\(| - ", t): label = "الفرق في " + label
         return label, u
     if "contracts" in t: return "عدد عقود الإيجار", "عقد"
-    if "count" in t or "properties" in t:
+    if "count" in t or "properties" in t or "then 1" in t:
         inner = tree.sql(dialect="duckdb").lower()
         if re.search(r"count\(distinct district|count\(\*\)[^()]*from \(select district", inner): return "عدد الأحياء", "حي"
         return "عدد الصفقات", "صفقة"
-    return name, ""
+    return by_name(name)
 
 def basis(con, tree):
     """How many deals or contracts stand behind a single number. Only for a plain one-table query."""
@@ -57,7 +64,7 @@ def present(con, out):
     if out["action"] != "answer": return {}
     tree = sqlglot.parse_one(out["sql"], read="duckdb")
     items = tree.selects if hasattr(tree, "selects") else []
-    cols = [column(tree, i, n) for i, n in zip(items, out["columns"])] if len(items) == len(out["columns"]) and not any(isinstance(i, exp.Star) for i in items) else [(DIMS.get(n, n), next((u for k, _, u in MEASURES if k == n), "")) for n in out["columns"]]
+    cols = [column(tree, i, n) for i, n in zip(items, out["columns"])] if len(items) == len(out["columns"]) and not any(isinstance(i, exp.Star) for i in items) else [by_name(n) for n in out["columns"]]
     rows = out["rows"]; num = [all(isinstance(r[i], (int, float)) or r[i] is None for r in rows) and cols[i][0] not in DIMS.values() and cols[i][0] != "الشهر" for i in range(len(cols))]
     dims, vals = [i for i, v in enumerate(num) if not v], [i for i, v in enumerate(num) if v]
     labels = [c[0] for c in cols]
